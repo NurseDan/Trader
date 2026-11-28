@@ -45,12 +45,50 @@
     "scope": "LOCAL_SIMULATOR"
   },
   "browser": {
-    "collected": 2,
-    "executed": 0,
-    "status": "NOT_RUN",
-    "reason": "System Chromium binary absent; project browser download HTTP403"
+    "status": "PASS_IN_HOSTED_CI",
+    "executed": 2,
+    "passed": 2,
+    "run_id": 46103979826,
+    "job_id": 140852484047,
+    "local_execution": "NOT_RUN",
+    "local_reason": "System Chromium binary absent; project browser download HTTP403"
   },
-  "github_actions": "PENDING_REMOTE_RUN",
+  "github_actions": {
+    "status": "SUCCESS",
+    "tested_commit": "cbd4132d5ed9b48bc7e04b64cbc8381349f67815",
+    "run_id": 46103979826,
+    "url": "https://github.com/NurseDan/Trader/actions/runs/46103979826",
+    "jobs": [
+      {
+        "name": "python (ubuntu-24.04)",
+        "job_id": 140852483847,
+        "architecture": "x86_64",
+        "python": "3.12.16",
+        "tests_passed": 221,
+        "duration_seconds": 34.92,
+        "ruff": "PASS"
+      },
+      {
+        "name": "python (macos-15)",
+        "job_id": 140852483987,
+        "architecture": "arm64",
+        "python": "3.12.10",
+        "tests_passed": 221,
+        "duration_seconds": 54.44,
+        "ruff": "PASS"
+      },
+      {
+        "name": "browser",
+        "job_id": 140852484047,
+        "runner": "Ubuntu 24.04.5",
+        "python": "3.12.16",
+        "node": "24.22.3",
+        "browser": "Chrome for Testing 159.0.8154.6 / Playwright chromium v1255",
+        "tests_passed": 2,
+        "duration_seconds": 20.8
+      }
+    ]
+  },
   "physical_mac_mini_m4": "NOT_RUN_TARGET_OFFLINE",
   "broker_account_access": "NOT_RUN_NOT_AUTHORIZED",
   "external_orders": 0,

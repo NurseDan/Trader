@@ -36,7 +36,7 @@
       "id": "DQ01",
       "role": "coordinator",
       "title": "Contract freeze with architect review",
-      "status": "IMPLEMENTED_NATIVE_CI_PENDING",
+      "status": "IMPLEMENTED_ARM64_CI_VERIFIED",
       "depends_on": [
         "DQ00"
       ],
@@ -61,7 +61,8 @@
       "branch": "codex/paper-mvp-m4",
       "absolute_worktree": "/workspace/scratch/240f7cd816da/Trader_implementation",
       "evidence": [
-        "docs/verification/IMPLEMENTATION.md"
+        "docs/verification/IMPLEMENTATION.md",
+        "docs/verification/CI.md"
       ],
       "notes": "Implemented and integrated on the available Linux host. Native M4 and hosted broker evidence remain separate gates."
     },
@@ -227,7 +228,7 @@
       "id": "DQ07",
       "role": "dq_frontend",
       "title": "Dashboard against frozen synthetic contracts",
-      "status": "IMPLEMENTED_BUILD_VERIFIED",
+      "status": "IMPLEMENTED_BUILD_AND_BROWSER_CI_VERIFIED",
       "depends_on": [
         "DQ01"
       ],
@@ -249,7 +250,8 @@
       "absolute_worktree": "/workspace/scratch/240f7cd816da/Trader_app",
       "evidence": [
         "docs/verification/IMPLEMENTATION.md",
-        "planning/handoffs/APP.md"
+        "planning/handoffs/APP.md",
+        "docs/verification/CI.md"
       ],
       "notes": "Implemented and integrated on the available Linux host. Native M4 and hosted broker evidence remain separate gates."
     },
@@ -314,7 +316,8 @@
       "absolute_worktree": "/workspace/scratch/240f7cd816da/Trader_engine",
       "evidence": [
         "docs/verification/IMPLEMENTATION.md",
-        "planning/handoffs/ENGINE.md"
+        "planning/handoffs/ENGINE.md",
+        "docs/verification/CI.md"
       ],
       "notes": "Implemented and integrated on the available Linux host. Native M4 and hosted broker evidence remain separate gates."
     },
@@ -322,7 +325,7 @@
       "id": "DQ10",
       "role": "dq_macops",
       "title": "Native M4 setup and lifecycle evidence",
-      "status": "IMPLEMENTED_TARGET_VALIDATION_NOT_RUN",
+      "status": "ARM64_CI_PASSED_PHYSICAL_M4_NOT_RUN",
       "depends_on": [
         "DQ01",
         "DQ08"
@@ -346,7 +349,8 @@
       "absolute_worktree": "/workspace/scratch/240f7cd816da/Trader_app",
       "evidence": [
         "docs/verification/IMPLEMENTATION.md",
-        "planning/handoffs/APP.md"
+        "planning/handoffs/APP.md",
+        "docs/verification/CI.md"
       ],
       "notes": "Implemented and integrated on the available Linux host. Native M4 and hosted broker evidence remain separate gates."
     },
@@ -386,7 +390,7 @@
       "id": "DQ12",
       "role": "dq_frontend",
       "title": "Integrate dashboard with actual service",
-      "status": "IMPLEMENTED_BROWSER_EXECUTION_BLOCKED",
+      "status": "IMPLEMENTED_BROWSER_CI_VERIFIED_PHYSICAL_M4_NOT_RUN",
       "depends_on": [
         "DQ07",
         "DQ08"
@@ -409,9 +413,10 @@
       "absolute_worktree": "/workspace/scratch/240f7cd816da/Trader_app",
       "evidence": [
         "docs/verification/IMPLEMENTATION.md",
-        "planning/handoffs/APP.md"
+        "planning/handoffs/APP.md",
+        "docs/verification/CI.md"
       ],
-      "notes": "Real-service browser tests collect. Local Chromium binary missing; download blocked HTTP403. Hosted browser CI result pending."
+      "notes": "Both real-service browser cases passed on hosted Chromium. Local browser download remains blocked; physical M4 keyboard/browser/lifecycle verification is unrun."
     },
     {
       "id": "DQ13",
@@ -445,7 +450,7 @@
       "id": "DQ14",
       "role": "dq_quality",
       "title": "Offline release acceptance",
-      "status": "OFFLINE_CODE_VERIFIED_TARGET_GATES_OPEN",
+      "status": "OFFLINE_ACCEPTED_PHYSICAL_M4_PENDING",
       "depends_on": [
         "DQ09",
         "DQ10",
@@ -469,7 +474,8 @@
       "branch": "codex/paper-mvp-m4",
       "absolute_worktree": "/workspace/scratch/240f7cd816da/Trader_implementation",
       "evidence": [
-        "docs/verification/IMPLEMENTATION.md"
+        "docs/verification/IMPLEMENTATION.md",
+        "docs/verification/CI.md"
       ],
       "notes": "Implemented and integrated on the available Linux host. Native M4 and hosted broker evidence remain separate gates."
     },

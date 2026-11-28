@@ -17,6 +17,10 @@ unsafe legacy execution entrypoints have been retired. See
 [migration decisions](docs/implementation/MIGRATION.md), and the
 [Mac runbook](docs/mac/LOCAL_APP.md) for current scope and verification limits.
 
+Verification includes **221 passing Python tests on Linux and native macOS arm64**,
+plus **two passing real-service Chromium scenarios**. The physical Mac mini M4
+still needs its own installation and sleep/wake checks. [Exact CI evidence](docs/verification/CI.md).
+
 ## Start on the Mac
 
 Use a native arm64 terminal and Python environment. The locked development

@@ -27,11 +27,17 @@ accessed or executed. No deployment or persistent Mac installation was performed
 | Explicit TypeScript check | Passed (`tsc --noEmit`) |
 | Actual CLI doctor | Passed on Linux x86_64; built frontend detected; correctly reports target validation NOT_RUN |
 | Actual CLI replay | Completed all 720 timeline events, 360 completed synthetic bars, 8 intents and 6 fills |
-| Browser test collection | 2 actual-service scenarios collected |
+| Hosted browser integration | 2 actual-service scenarios passed in 20.8 seconds on Chromium |
 | Browser execution in this environment | NOT_RUN: installed Chromium launcher lacks its binary; project download returned HTTP 403 and retries stopped |
-| GitHub Actions | Workflow committed; observed remote result will be recorded separately |
+| GitHub Actions | PASS: Linux Python, native macOS arm64 Python, and real Chromium browser integration |
 | Physical Mac mini M4 | NOT_RUN: registered target was offline |
 | Connected paper account / market data | NOT_RUN and not authorized by this implementation task |
+
+Hosted CI independently verified commit `cbd4132d5ed9b48bc7e04b64cbc8381349f67815`.
+The macOS runner recorded `arm64`, installed the locked dependencies, and passed
+all 221 tests plus Ruff. Linux passed all 221 tests plus Ruff, and both compiled
+dashboard/browser scenarios passed. Exact jobs and timings are in [CI.md](CI.md).
+The physical M4 remains a separate unrun hardware/lifecycle gate.
 
 The final test result and environment/lock hashes are recorded in
 `validation.json`. The suite runs against the integrated source, with no sibling
@@ -64,7 +70,7 @@ not that every order filled or was liquidated. The actual API integration test
 then cancels remaining simulator orders without new price data, verifies released
 reservations, and checks duplicate command idempotency.
 
-Browser verification, once Chromium is available:
+Browser verification (passed in hosted CI; Chromium remains unavailable on this development host):
 
 ```bash
 cd apps/web
@@ -75,7 +81,7 @@ DQ_TEST_PYTHON=../../.venv/bin/python npm run test:e2e
 The browser scenarios use the real service and compiled dashboard. They cover
 continued replay after browser closure, distinct stop/pause controls, bounded
 research and backtests, mobile width, missing-token locks, empty browser storage,
-and stale-connection display. Collection is not recorded as execution.
+and stale-connection display. The local collection and hosted execution are recorded separately.
 
 ## What changed
 
@@ -123,7 +129,7 @@ See `../implementation/MIGRATION.md` for all 18 review findings mapped to change
   migrations and indefinite unattended operation are not claimed.
 - The synthetic calendar is invented and finite. Actual exchange holidays, feed
   entitlements and market behavior have not been validated through an account.
-- Linux and any eventual hosted arm64 CI results do not establish behavior on the
+- Linux and the successful hosted arm64 CI results do not establish behavior on the
   user's physical M4. Native installation, sleep/wake, keyboard/browser checks,
   CPU/memory pressure and reboot behavior are listed in `../mac/LOCAL_APP.md`.
 - Robinhood integration, Tauri packaging, external models, SaaS hosting, live

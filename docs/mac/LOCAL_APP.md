@@ -2,9 +2,11 @@
 
 This runbook describes the implemented FastAPI service, React dashboard and
 production simulation engine. Native Mac validation still needs to run on the
-actual Mac mini. The implementation tests run on Linux; that does not establish
-macOS arm64 wheel availability, memory headroom, sleep behavior or reboot uptime.
-RAM, free disk space and installed macOS versions must be measured.
+actual Mac mini. Hosted CI has verified locked dependency installation, all 221 Python tests and
+Ruff on native macOS arm64. Both actual-service browser tests passed on hosted
+Linux Chromium. These results do not measure the physical M4's memory headroom,
+sleep behavior or reboot uptime. RAM, free disk and installed macOS versions
+must still be measured. See ../verification/CI.md for exact job evidence.
 
 ## 1. Check the machine without changing it
 
