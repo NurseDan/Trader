@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dobar-quant"
+version = "0.1.0"
+description = "Local deterministic trading simulation with guarded paper execution"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.30,<1",
+  "pydantic>=2.7,<3",
+]
+
+[project.optional-dependencies]
+paper = ["alpaca-py>=0.45,<0.46", "httpx>=0.27,<1", "websockets>=13,<17"]
+research = ["duckdb>=1.1,<2", "pyarrow>=18,<24"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "pytest-asyncio>=0.24,<2", "httpx>=0.27,<1", "ruff>=0.9,<1"]
+browser = ["playwright>=1.48,<2"]
+
+[project.scripts]
+dobar-quant = "dobar_quant.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dobar_quant"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", ".", "tests/acceptance"]
+addopts = "-ra"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

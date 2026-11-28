@@ -1,80 +1,47 @@
-"""Configuration management using Pydantic"""
+"""Side-effect-free legacy configuration defaults.
 
+No environment or dotenv is loaded. This compatibility object is not used by
+Dobar Quant. Legacy execution entrypoints are disabled independently.
+"""
+from dataclasses import dataclass, field
 from typing import Optional
-from pydantic import BaseModel, Field
-from pydantic_settings import BaseSettings
-from dotenv import load_dotenv
 
-load_dotenv()
+@dataclass(frozen=True)
+class AlpacaConfig:
+    api_key: Optional[str] = field(default=None, repr=False)
+    secret_key: Optional[str] = field(default=None, repr=False)
+    base_url: str = "https://paper-api.alpaca.markets"
 
+@dataclass(frozen=True)
+class NewsConfig:
+    news_api_key: Optional[str] = field(default=None, repr=False)
 
-class AlpacaConfig(BaseSettings):
-    """Alpaca API configuration"""
-    api_key: str = Field(..., alias="ALPACA_API_KEY")
-    secret_key: str = Field(..., alias="ALPACA_SECRET_KEY")
-    base_url: str = Field(
-        default="https://paper-api.alpaca.markets",
-        alias="ALPACA_BASE_URL"
-    )
+@dataclass(frozen=True)
+class RedditConfig:
+    client_id: Optional[str] = field(default=None, repr=False)
+    client_secret: Optional[str] = field(default=None, repr=False)
+    user_agent: str = "DobarQuant-disabled-legacy"
 
-    class Config:
-        env_file = ".env"
-        extra = "ignore"
+@dataclass(frozen=True)
+class TwitterConfig:
+    api_key: Optional[str] = field(default=None, repr=False)
+    api_secret: Optional[str] = field(default=None, repr=False)
+    access_token: Optional[str] = field(default=None, repr=False)
+    access_secret: Optional[str] = field(default=None, repr=False)
 
+@dataclass(frozen=True)
+class TradingConfig:
+    max_position_size: float = 500.0
+    max_portfolio_risk: float = 0.01
+    trading_mode: str = "SIMULATED"
+    database_url: str = "sqlite:///./legacy-research-only.db"
 
-class NewsConfig(BaseSettings):
-    """News API configuration"""
-    news_api_key: Optional[str] = Field(default=None, alias="NEWS_API_KEY")
-
-    class Config:
-        env_file = ".env"
-        extra = "ignore"
-
-
-class RedditConfig(BaseSettings):
-    """Reddit API configuration"""
-    client_id: Optional[str] = Field(default=None, alias="REDDIT_CLIENT_ID")
-    client_secret: Optional[str] = Field(default=None, alias="REDDIT_CLIENT_SECRET")
-    user_agent: str = Field(default="TradingBot/1.0", alias="REDDIT_USER_AGENT")
-
-    class Config:
-        env_file = ".env"
-        extra = "ignore"
-
-
-class TwitterConfig(BaseSettings):
-    """Twitter API configuration"""
-    api_key: Optional[str] = Field(default=None, alias="TWITTER_API_KEY")
-    api_secret: Optional[str] = Field(default=None, alias="TWITTER_API_SECRET")
-    access_token: Optional[str] = Field(default=None, alias="TWITTER_ACCESS_TOKEN")
-    access_secret: Optional[str] = Field(default=None, alias="TWITTER_ACCESS_SECRET")
-
-    class Config:
-        env_file = ".env"
-        extra = "ignore"
-
-
-class TradingConfig(BaseSettings):
-    """Trading parameters configuration"""
-    max_position_size: float = Field(default=1000.0, alias="MAX_POSITION_SIZE")
-    max_portfolio_risk: float = Field(default=0.02, alias="MAX_PORTFOLIO_RISK")
-    trading_mode: str = Field(default="paper", alias="TRADING_MODE")
-    database_url: str = Field(default="sqlite:///./trading_bot.db", alias="DATABASE_URL")
-
-    class Config:
-        env_file = ".env"
-        extra = "ignore"
-
-
+@dataclass(frozen=True)
 class Config:
-    """Main configuration class"""
-    def __init__(self):
-        self.alpaca = AlpacaConfig()
-        self.news = NewsConfig()
-        self.reddit = RedditConfig()
-        self.twitter = TwitterConfig()
-        self.trading = TradingConfig()
+    alpaca: AlpacaConfig = field(default_factory=AlpacaConfig)
+    news: NewsConfig = field(default_factory=NewsConfig)
+    reddit: RedditConfig = field(default_factory=RedditConfig)
+    twitter: TwitterConfig = field(default_factory=TwitterConfig)
+    trading: TradingConfig = field(default_factory=TradingConfig)
 
-
-# Global config instance
 config = Config()

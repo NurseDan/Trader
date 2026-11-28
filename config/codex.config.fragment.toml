@@ -1,0 +1,6 @@
+# TEMPLATE. Merge into project configuration only after checking actual schema.
+# Do not overwrite user/global settings. No broker MCP connections are included.
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 3
+# Model and reasoning settings deliberately inherit from the parent.

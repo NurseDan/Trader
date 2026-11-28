@@ -1,0 +1,83 @@
+# Proposed app profile, not a schema the existing Trader application accepts.
+schema_version = "1.0"
+
+[application]
+execution_mode = "SIMULATED"
+data_mode = "SYNTHETIC"
+display_timezone = "America/Chicago"
+external_network_enabled = false
+bind_host = "127.0.0.1"
+
+[portfolio]
+initial_equity = "10000.00"
+currency = "USD"
+whole_shares_only = true
+long_only = true
+max_universe_size = 10
+max_positions = 5
+max_open_orders = 5
+max_position_weight = "0.10"
+max_gross_exposure_weight = "0.50"
+max_order_weight = "0.05"
+max_new_order_intents_per_session = 20
+allow_shorting = false
+allow_margin_use = false
+use_unsettled_sale_proceeds = false
+
+[risk]
+daily_loss_trigger_fraction = "0.01"
+drawdown_trigger_fraction = "0.05"
+max_spread_bps = "30"
+persistent_latches = true
+loss_day_boundary = "EXCHANGE_SESSION"
+daily_loss_method = "SESSION_EQUITY_CHANGE_LESS_NET_EXTERNAL_FLOWS"
+performance_method = "UNITIZED_NAV"
+hard_stop_action = "BLOCK_ALL_NEW_ORDER_DISPATCH"
+unknown_order_blocks_new_risk = true
+
+[data]
+bar_interval_minutes = 5
+warmup_bars = 100
+require_completed_bars = true
+interpolate_missing_for_trading = false
+quote_max_age_ms = 2000
+quote_max_receipt_delay_ms = 2000
+
+[simulation]
+seed = 27011
+symbols = ["DEMO_A", "DEMO_B"]
+adverse_slippage_bps_each_side = "5.00"
+hypothetical_fee_bps_each_side = "1.00"
+max_participation_fraction = "0.01"
+participation_uses_previous_volume = true
+modeled_latency_ms = 500
+never_fill_before_arrival = true
+intrabar_ambiguity_policy = "ADVERSE_OR_UNRESOLVED"
+
+[strategies.trend_breakout_v1]
+enabled = true
+max_budget_weight = "0.25"
+target_weight = "0.10"
+entry_range_bars = 20
+exit_range_bars = 10
+max_holding_bars = 24
+cooldown_bars = 2
+
+[strategies.filtered_mean_reversion_v1]
+enabled = true
+max_budget_weight = "0.25"
+target_weight = "0.10"
+entry_zscore = "-2.0"
+zscore_window = 20
+atr_exit_multiple = "2.0"
+max_holding_bars = 12
+cooldown_bars = 2
+
+[research]
+external_models_enabled = false
+daily_external_budget_usd = "0.00"
+max_concurrent_jobs = 2
+max_backtest_workers = 1
+job_timeout_seconds = 120
+allow_broker_tools = false
+allow_arbitrary_generated_code = false

@@ -1,4 +1,7 @@
-"""Feature engineering for ML models"""
+"""Legacy research features; d suffixes count bars, not calendar days.
+
+Not imported by the default app. Use horizon-purged research splits.
+"""
 
 import pandas as pd
 import numpy as np
@@ -96,7 +99,7 @@ class FeatureEngineer:
 
         return df
 
-    def create_target_variables(self, df: pd.DataFrame, horizons: List[int] = [1, 5, 10]) -> pd.DataFrame:
+    def create_target_variables(self, df: pd.DataFrame, horizons: List[int] = (1, 5, 10)) -> pd.DataFrame:
         """Create target variables for prediction"""
         df = df.copy()
 
@@ -105,12 +108,13 @@ class FeatureEngineer:
             df[f'target_return_{horizon}d'] = df['close'].pct_change(horizon).shift(-horizon)
 
             # Future direction (up/down)
-            df[f'target_direction_{horizon}d'] = (df[f'target_return_{horizon}d'] > 0).astype(int)
+            df[f'target_direction_{horizon}d'] = (df[f'target_return_{horizon}d'] > 0).where(df[f'target_return_{horizon}d'].notna()).astype('Float64')
 
             # Future volatility
-            df[f'target_volatility_{horizon}d'] = (
-                df['close'].pct_change().rolling(horizon).std().shift(-horizon)
-            )
+            if horizon > 1:
+                df[f'target_volatility_{horizon}d'] = (
+                    df['close'].pct_change().rolling(horizon).std(ddof=1).shift(-horizon)
+                )
 
         return df
 
@@ -128,7 +132,7 @@ class FeatureEngineer:
 
         # Drop rows with NaN values
         initial_rows = len(df)
-        df = df.dropna()
+        df = df.replace([np.inf, -np.inf], np.nan).dropna()
         logger.info(f"Feature engineering complete: {len(df)}/{initial_rows} rows kept")
 
         return df
