@@ -1,0 +1,335 @@
+{
+  "review_commit": "ec6fb4bf8043ed485acca3ecf90fb51d1ea11ae0",
+  "repository": "NurseDan/Trader",
+  "inspection": "AST_AND_TEXT_ONLY_NO_REPOSITORY_IMPORTS",
+  "files_observed": 35,
+  "python_files_parsed": 30,
+  "all_pinned_blobs_match": true,
+  "files": [
+    {
+      "path": ".env.example",
+      "bytes": 939,
+      "git_blob_sha": "a92f13799318cb9a63196fd9aec302dd236c729a",
+      "matches_review": true
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 422,
+      "git_blob_sha": "43616ef78d8fc5072dd53947e40763740dfb5084",
+      "matches_review": true
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1321,
+      "git_blob_sha": "9ec1568cf84ad2f40feda4b891479a542a247a05",
+      "matches_review": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 9821,
+      "git_blob_sha": "0874a68f1bde92e906b217eddd1aa612910f24e1",
+      "matches_review": true
+    },
+    {
+      "path": "main.py",
+      "bytes": 8058,
+      "git_blob_sha": "07e77d71e6f151eff9cceda50fe785c8be71cfdc",
+      "matches_review": true
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 809,
+      "git_blob_sha": "ce94532e2145180e3dfcd478e3751e747ee0a732",
+      "matches_review": true
+    },
+    {
+      "path": "scripts/quick_start.py",
+      "bytes": 2433,
+      "git_blob_sha": "22a2890655cc0acdad91be60f64b8053900065d4",
+      "matches_review": true
+    },
+    {
+      "path": "scripts/screen_stocks.py",
+      "bytes": 3075,
+      "git_blob_sha": "050b43dcda05c06ece3298dedab35d1512b847ec",
+      "matches_review": true
+    },
+    {
+      "path": "src/__init__.py",
+      "bytes": 150,
+      "git_blob_sha": "c6ed87b717bc1cb8ab4f74da9a1b03cb06d80eb2",
+      "matches_review": true
+    },
+    {
+      "path": "src/alpaca/__init__.py",
+      "bytes": 0,
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_review": true
+    },
+    {
+      "path": "src/alpaca/client.py",
+      "bytes": 10349,
+      "git_blob_sha": "09e02f84f1a21a8b0436fc3d0072522bdd0f4b73",
+      "matches_review": true
+    },
+    {
+      "path": "src/backtesting/__init__.py",
+      "bytes": 0,
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_review": true
+    },
+    {
+      "path": "src/backtesting/backtest_engine.py",
+      "bytes": 10329,
+      "git_blob_sha": "817fdde9a51cca5ca8332b991cb689f3fecb7553",
+      "matches_review": true
+    },
+    {
+      "path": "src/data/__init__.py",
+      "bytes": 0,
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_review": true
+    },
+    {
+      "path": "src/data/data_manager.py",
+      "bytes": 7958,
+      "git_blob_sha": "4f2f8cfa922eb428a5ddb092c8db5927e2ccd56b",
+      "matches_review": true
+    },
+    {
+      "path": "src/data/database.py",
+      "bytes": 8188,
+      "git_blob_sha": "dcf1400b0bfe3606f819c02c90e70adeb3ca94d2",
+      "matches_review": true
+    },
+    {
+      "path": "src/ml/__init__.py",
+      "bytes": 0,
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_review": true
+    },
+    {
+      "path": "src/ml/feature_engineering.py",
+      "bytes": 5173,
+      "git_blob_sha": "005ab852687ba942abe01be0e35f763f23a6fb65",
+      "matches_review": true
+    },
+    {
+      "path": "src/ml/models.py",
+      "bytes": 11292,
+      "git_blob_sha": "9907a66506c536210349eeb1b1fcb6c6f793ac9b",
+      "matches_review": true
+    },
+    {
+      "path": "src/news/__init__.py",
+      "bytes": 0,
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_review": true
+    },
+    {
+      "path": "src/news/news_aggregator.py",
+      "bytes": 8657,
+      "git_blob_sha": "65388d2213de31de108970468ad3bd929ecca175",
+      "matches_review": true
+    },
+    {
+      "path": "src/risk/__init__.py",
+      "bytes": 0,
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_review": true
+    },
+    {
+      "path": "src/risk/risk_manager.py",
+      "bytes": 13102,
+      "git_blob_sha": "91e0a6f5c7823ba20701c45508b936f424313133",
+      "matches_review": true
+    },
+    {
+      "path": "src/sentiment/__init__.py",
+      "bytes": 0,
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_review": true
+    },
+    {
+      "path": "src/sentiment/analyzer.py",
+      "bytes": 9240,
+      "git_blob_sha": "e26688c8602257d742c3bc520b0af95151cc60eb",
+      "matches_review": true
+    },
+    {
+      "path": "src/social/__init__.py",
+      "bytes": 0,
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_review": true
+    },
+    {
+      "path": "src/social/reddit_monitor.py",
+      "bytes": 7325,
+      "git_blob_sha": "7aa00aa32aa38ab02768d4a40bb99e4e5f6e0d88",
+      "matches_review": true
+    },
+    {
+      "path": "src/social/twitter_monitor.py",
+      "bytes": 7175,
+      "git_blob_sha": "29de803224c061b0f8aebe419b7b9cb7d7f72687",
+      "matches_review": true
+    },
+    {
+      "path": "src/strategy/__init__.py",
+      "bytes": 0,
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_review": true
+    },
+    {
+      "path": "src/strategy/ai_strategy.py",
+      "bytes": 14898,
+      "git_blob_sha": "aaaae0b26f1e56794395ac5590c161acae4e5f27",
+      "matches_review": true
+    },
+    {
+      "path": "src/trading/__init__.py",
+      "bytes": 0,
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_review": true
+    },
+    {
+      "path": "src/trading/live_trader.py",
+      "bytes": 10216,
+      "git_blob_sha": "9f103948d528cf04611688e367173d06cfd672b3",
+      "matches_review": true
+    },
+    {
+      "path": "src/utils/__init__.py",
+      "bytes": 0,
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matches_review": true
+    },
+    {
+      "path": "src/utils/config.py",
+      "bytes": 2412,
+      "git_blob_sha": "176953be77e792ee8ba358157d011eb8a392a950",
+      "matches_review": true
+    },
+    {
+      "path": "src/utils/logger.py",
+      "bytes": 1341,
+      "git_blob_sha": "ef4d1af2fcfa46d240921bb8cc01b128f3d86824",
+      "matches_review": true
+    }
+  ],
+  "known_pattern_observations": [
+    {
+      "id": "DEFAULT_SUBMISSION",
+      "path": "src/trading/live_trader.py",
+      "description": "Direct LiveTrader construction defaults dry_run False; main overrides it before run.",
+      "pattern_present": true,
+      "lines": [
+        34
+      ]
+    },
+    {
+      "id": "STRING_ROUTES_LIVE",
+      "path": "src/alpaca/client.py",
+      "description": "Nonexact paper string selects the live SDK route; credentials still determine access.",
+      "pattern_present": true,
+      "lines": [
+        26
+      ]
+    },
+    {
+      "id": "BARSET_RESPONSE",
+      "path": "src/alpaca/client.py",
+      "description": "Per-symbol list is treated as a dataframe; official BarSet owns .df.",
+      "pattern_present": true,
+      "lines": [
+        247
+      ]
+    },
+    {
+      "id": "DAILY_DATA_DEFAULT",
+      "path": "src/data/data_manager.py",
+      "description": "Data default is daily independently of polling interval.",
+      "pattern_present": true,
+      "lines": [
+        55,
+        134
+      ]
+    },
+    {
+      "id": "HOURLY_LOOP",
+      "path": "src/trading/live_trader.py",
+      "description": "Local loop and threshold monitoring default to hourly polling.",
+      "pattern_present": true,
+      "lines": [
+        162
+      ]
+    },
+    {
+      "id": "SECOND_ID",
+      "path": "src/trading/live_trader.py",
+      "description": "Dry-run IDs use second precision and can collide in the unique order_id field.",
+      "pattern_present": true,
+      "lines": [
+        66
+      ]
+    },
+    {
+      "id": "IMPORT_CONFIG",
+      "path": "src/utils/config.py",
+      "description": "Global config eagerly reads required broker settings.",
+      "pattern_present": true,
+      "lines": [
+        80
+      ]
+    },
+    {
+      "id": "SILENT_YAHOO_FALLBACK",
+      "path": "src/data/data_manager.py",
+      "description": "Provider fallback can hide an Alpaca data failure.",
+      "pattern_present": true,
+      "lines": [
+        96,
+        208
+      ]
+    },
+    {
+      "id": "UNSUPPORTED_DAYS_BACK",
+      "path": "scripts/quick_start.py",
+      "description": "Caller supplies days_back to a method whose reviewed signature lacks it.",
+      "pattern_present": true,
+      "lines": [
+        34
+      ]
+    },
+    {
+      "id": "UNSUPPORTED_DAYS_BACK",
+      "path": "src/risk/risk_manager.py",
+      "description": "Caller supplies days_back to a method whose reviewed signature lacks it.",
+      "pattern_present": true,
+      "lines": [
+        196
+      ]
+    },
+    {
+      "id": "UNSUPPORTED_DAYS_BACK",
+      "path": "src/strategy/ai_strategy.py",
+      "description": "Caller supplies days_back to a method whose reviewed signature lacks it.",
+      "pattern_present": true,
+      "lines": [
+        139,
+        184,
+        287
+      ]
+    },
+    {
+      "id": "UNDECLARED_SETTINGS_DEPENDENCY",
+      "pattern_present": true,
+      "description": "Direct pydantic_settings import has no explicit requirement."
+    }
+  ],
+  "limitations": [
+    "No runtime, broker, integration or Mac verification.",
+    "Absence of a pattern is not evidence its behavior is fixed.",
+    "Only pinned paths are inspected; newly added code needs review."
+  ]
+}

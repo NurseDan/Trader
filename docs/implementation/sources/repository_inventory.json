@@ -1,0 +1,183 @@
+{
+  "repository": "NurseDan/Trader",
+  "default_branch": "claude/trading-bot-automation-01YJ9u6ZrSCXWqE1vJJGR5kh",
+  "commit": "ec6fb4bf8043ed485acca3ecf90fb51d1ea11ae0",
+  "tree": "f65b0343eb75b2580612c761544cd843db8e6d98",
+  "files": [
+    {
+      "path": ".env.example",
+      "sha": "a92f13799318cb9a63196fd9aec302dd236c729a",
+      "size": 939
+    },
+    {
+      "path": ".gitignore",
+      "sha": "43616ef78d8fc5072dd53947e40763740dfb5084",
+      "size": 422
+    },
+    {
+      "path": "LICENSE",
+      "sha": "9ec1568cf84ad2f40feda4b891479a542a247a05",
+      "size": 1321
+    },
+    {
+      "path": "README.md",
+      "sha": "0874a68f1bde92e906b217eddd1aa612910f24e1",
+      "size": 9821
+    },
+    {
+      "path": "main.py",
+      "sha": "07e77d71e6f151eff9cceda50fe785c8be71cfdc",
+      "size": 8058
+    },
+    {
+      "path": "requirements.txt",
+      "sha": "ce94532e2145180e3dfcd478e3751e747ee0a732",
+      "size": 809
+    },
+    {
+      "path": "scripts/quick_start.py",
+      "sha": "22a2890655cc0acdad91be60f64b8053900065d4",
+      "size": 2433
+    },
+    {
+      "path": "scripts/screen_stocks.py",
+      "sha": "050b43dcda05c06ece3298dedab35d1512b847ec",
+      "size": 3075
+    },
+    {
+      "path": "src/__init__.py",
+      "sha": "c6ed87b717bc1cb8ab4f74da9a1b03cb06d80eb2",
+      "size": 150
+    },
+    {
+      "path": "src/alpaca/__init__.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "src/alpaca/client.py",
+      "sha": "09e02f84f1a21a8b0436fc3d0072522bdd0f4b73",
+      "size": 10349
+    },
+    {
+      "path": "src/backtesting/__init__.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "src/backtesting/backtest_engine.py",
+      "sha": "817fdde9a51cca5ca8332b991cb689f3fecb7553",
+      "size": 10329
+    },
+    {
+      "path": "src/data/__init__.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "src/data/data_manager.py",
+      "sha": "4f2f8cfa922eb428a5ddb092c8db5927e2ccd56b",
+      "size": 7958
+    },
+    {
+      "path": "src/data/database.py",
+      "sha": "dcf1400b0bfe3606f819c02c90e70adeb3ca94d2",
+      "size": 8188
+    },
+    {
+      "path": "src/ml/__init__.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "src/ml/feature_engineering.py",
+      "sha": "005ab852687ba942abe01be0e35f763f23a6fb65",
+      "size": 5173
+    },
+    {
+      "path": "src/ml/models.py",
+      "sha": "9907a66506c536210349eeb1b1fcb6c6f793ac9b",
+      "size": 11292
+    },
+    {
+      "path": "src/news/__init__.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "src/news/news_aggregator.py",
+      "sha": "65388d2213de31de108970468ad3bd929ecca175",
+      "size": 8657
+    },
+    {
+      "path": "src/risk/__init__.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "src/risk/risk_manager.py",
+      "sha": "91e0a6f5c7823ba20701c45508b936f424313133",
+      "size": 13102
+    },
+    {
+      "path": "src/sentiment/__init__.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "src/sentiment/analyzer.py",
+      "sha": "e26688c8602257d742c3bc520b0af95151cc60eb",
+      "size": 9240
+    },
+    {
+      "path": "src/social/__init__.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "src/social/reddit_monitor.py",
+      "sha": "7aa00aa32aa38ab02768d4a40bb99e4e5f6e0d88",
+      "size": 7325
+    },
+    {
+      "path": "src/social/twitter_monitor.py",
+      "sha": "29de803224c061b0f8aebe419b7b9cb7d7f72687",
+      "size": 7175
+    },
+    {
+      "path": "src/strategy/__init__.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "src/strategy/ai_strategy.py",
+      "sha": "aaaae0b26f1e56794395ac5590c161acae4e5f27",
+      "size": 14898
+    },
+    {
+      "path": "src/trading/__init__.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "src/trading/live_trader.py",
+      "sha": "9f103948d528cf04611688e367173d06cfd672b3",
+      "size": 10216
+    },
+    {
+      "path": "src/utils/__init__.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "src/utils/config.py",
+      "sha": "176953be77e792ee8ba358157d011eb8a392a950",
+      "size": 2412
+    },
+    {
+      "path": "src/utils/logger.py",
+      "sha": "ef4d1af2fcfa46d240921bb8cc01b128f3d86824",
+      "size": 1341
+    }
+  ]
+}

@@ -7,7 +7,7 @@ import yfinance as yf
 from pathlib import Path
 import pickle
 
-from src.alpaca.client import AlpacaClient
+from src.legacy_alpaca.client import AlpacaClient
 from src.utils.logger import get_logger
 
 logger = get_logger(__name__)

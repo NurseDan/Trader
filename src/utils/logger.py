@@ -1,52 +1,13 @@
-"""Logging configuration for the trading bot"""
+"""Library logging with no files, sinks or global configuration at import."""
+import logging
 
-import sys
-from pathlib import Path
-from loguru import logger
+class BoundLogger(logging.LoggerAdapter):
+    def bind(self, **fields):
+        return BoundLogger(self.logger, {**self.extra, **fields})
 
-# Remove default logger
-logger.remove()
-
-# Create logs directory
-log_dir = Path("logs")
-log_dir.mkdir(exist_ok=True)
-
-# Console logging
-logger.add(
-    sys.stdout,
-    format="<green>{time:YYYY-MM-DD HH:mm:ss}</green> | <level>{level: <8}</level> | <cyan>{name}</cyan>:<cyan>{function}</cyan> - <level>{message}</level>",
-    level="INFO",
-    colorize=True
-)
-
-# File logging - General
-logger.add(
-    log_dir / "trading_bot_{time:YYYY-MM-DD}.log",
-    rotation="1 day",
-    retention="30 days",
-    format="{time:YYYY-MM-DD HH:mm:ss} | {level: <8} | {name}:{function}:{line} - {message}",
-    level="DEBUG"
-)
-
-# File logging - Trades only
-logger.add(
-    log_dir / "trades_{time:YYYY-MM-DD}.log",
-    rotation="1 day",
-    retention="90 days",
-    format="{time:YYYY-MM-DD HH:mm:ss} | {message}",
-    level="INFO",
-    filter=lambda record: "TRADE" in record["extra"]
-)
-
-# File logging - Errors
-logger.add(
-    log_dir / "errors_{time:YYYY-MM-DD}.log",
-    rotation="1 day",
-    retention="90 days",
-    format="{time:YYYY-MM-DD HH:mm:ss} | {level: <8} | {name}:{function}:{line} - {message}",
-    level="ERROR"
-)
 
 def get_logger(name: str):
-    """Get a logger instance with the given name"""
-    return logger.bind(name=name)
+    log = logging.getLogger(name)
+    if not log.handlers:
+        log.addHandler(logging.NullHandler())
+    return BoundLogger(log, {})

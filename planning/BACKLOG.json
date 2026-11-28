@@ -1,0 +1,544 @@
+{
+  "schema_version": "1.0",
+  "review_commit": "ec6fb4bf8043ed485acca3ecf90fb51d1ea11ae0",
+  "target": "Mac mini M4 / native macOS arm64",
+  "max_concurrent_children": 3,
+  "recursive_spawning": false,
+  "model_policy": "INHERIT_PARENT",
+  "shared_owner": "coordinator",
+  "tasks": [
+    {
+      "id": "DQ00",
+      "role": "coordinator",
+      "title": "Mac mini M4 and checkout preflight",
+      "status": "PARTIAL_NATIVE_TARGET_OFFLINE",
+      "depends_on": [],
+      "owned_paths": [
+        "docs/verification/PREFLIGHT.md",
+        "scripts/dev/mac_preflight.py"
+      ],
+      "reviewer": "dq_architect",
+      "gate": "G0",
+      "acceptance": [
+        "Actual native arm64/macOS/RAM/disk/runtime report",
+        "Git baseline and user work preserved",
+        "Parent brokerage tools and credentials excluded"
+      ],
+      "base_commit": "70de6192e281bb9d7134924f5c261e978c1bb756",
+      "branch": "codex/paper-mvp-m4",
+      "absolute_worktree": "/workspace/scratch/240f7cd816da/Trader_implementation",
+      "evidence": [
+        "docs/verification/IMPLEMENTATION.md"
+      ],
+      "notes": "Implemented and integrated on the available Linux host. Native M4 and hosted broker evidence remain separate gates."
+    },
+    {
+      "id": "DQ01",
+      "role": "coordinator",
+      "title": "Contract freeze with architect review",
+      "status": "IMPLEMENTED_ARM64_CI_VERIFIED",
+      "depends_on": [
+        "DQ00"
+      ],
+      "owned_paths": [
+        "planning/CONTRACT.md",
+        "src/dobar_quant/domain.py",
+        "src/dobar_quant/config.py",
+        "pyproject.toml",
+        "uv.lock",
+        "apps/web/package.json",
+        "apps/web/package-lock.json"
+      ],
+      "reviewer": "dq_architect",
+      "gate": "G0",
+      "acceptance": [
+        "Schema and error semantics frozen",
+        "No live enum or route",
+        "Owner map and API contract accepted",
+        "Current compatible core dependencies locked on Mac"
+      ],
+      "base_commit": "70de6192e281bb9d7134924f5c261e978c1bb756",
+      "branch": "codex/paper-mvp-m4",
+      "absolute_worktree": "/workspace/scratch/240f7cd816da/Trader_implementation",
+      "evidence": [
+        "docs/verification/IMPLEMENTATION.md",
+        "docs/verification/CI.md"
+      ],
+      "notes": "Implemented and integrated on the available Linux host. Native M4 and hosted broker evidence remain separate gates."
+    },
+    {
+      "id": "DQ02",
+      "role": "dq_risk_execution",
+      "title": "Quarantine unsafe legacy entrypoints",
+      "status": "IMPLEMENTED_OFFLINE_VERIFIED",
+      "depends_on": [
+        "DQ01"
+      ],
+      "owned_paths": [
+        "main.py",
+        "src/legacy_alpaca/",
+        "src/trading/live_trader.py",
+        "src/utils/config.py",
+        "src/utils/logger.py",
+        "tests/safety/"
+      ],
+      "reviewer": "dq_quality",
+      "gate": "G0",
+      "acceptance": [
+        "No legacy entrypoint can mutate broker",
+        "No credentials/client creation at import",
+        "Invalid live/mistyped modes fail before I/O",
+        "Offline help works without models or keys",
+        "Legacy logging import does not create files or configure global sinks"
+      ],
+      "base_commit": "70de6192e281bb9d7134924f5c261e978c1bb756",
+      "branch": "codex/paper-mvp-m4",
+      "absolute_worktree": "/workspace/scratch/240f7cd816da/Trader_implementation",
+      "evidence": [
+        "docs/verification/IMPLEMENTATION.md"
+      ],
+      "notes": "Implemented and integrated on the available Linux host. Native M4 and hosted broker evidence remain separate gates."
+    },
+    {
+      "id": "DQ03",
+      "role": "dq_data_quant",
+      "title": "Data, indicators, regimes and two target strategies",
+      "status": "IMPLEMENTED_OFFLINE_VERIFIED",
+      "depends_on": [
+        "DQ01"
+      ],
+      "owned_paths": [
+        "src/dobar_quant/data/",
+        "src/dobar_quant/strategies/",
+        "tests/data/",
+        "tests/strategies/"
+      ],
+      "reviewer": "dq_quality",
+      "gate": "G1",
+      "acceptance": [
+        "Five-minute available-at semantics and 100-bar warmup",
+        "Exact original trend/reversion rules",
+        "Past-only features and deterministic fixtures",
+        "No network/source fallback"
+      ],
+      "base_commit": "70de6192e281bb9d7134924f5c261e978c1bb756",
+      "branch": "codex/data-research",
+      "absolute_worktree": "/workspace/scratch/240f7cd816da/Trader_data",
+      "evidence": [
+        "docs/verification/IMPLEMENTATION.md",
+        "planning/handoffs/DATA.md"
+      ],
+      "notes": "Implemented and integrated on the available Linux host. Native M4 and hosted broker evidence remain separate gates."
+    },
+    {
+      "id": "DQ04",
+      "role": "dq_backend",
+      "title": "Transactional storage and exact account ledger",
+      "status": "IMPLEMENTED_OFFLINE_VERIFIED",
+      "depends_on": [
+        "DQ01"
+      ],
+      "owned_paths": [
+        "src/dobar_quant/storage.py",
+        "src/dobar_quant/locks.py",
+        "tests/core/"
+      ],
+      "reviewer": "dq_quality",
+      "gate": "G1",
+      "acceptance": [
+        "Atomic prepare persists intent/reservation/outbox",
+        "Balanced idempotent journal",
+        "Mode/account namespace and no unsafe old DB conversion",
+        "Persistent latches and process lock",
+        "One bound paper-account owner even with different database paths"
+      ],
+      "base_commit": "70de6192e281bb9d7134924f5c261e978c1bb756",
+      "branch": "codex/engine-core",
+      "absolute_worktree": "/workspace/scratch/240f7cd816da/Trader_engine",
+      "evidence": [
+        "docs/verification/IMPLEMENTATION.md",
+        "planning/handoffs/ENGINE.md"
+      ],
+      "notes": "Implemented and integrated on the available Linux host. Native M4 and hosted broker evidence remain separate gates."
+    },
+    {
+      "id": "DQ05",
+      "role": "dq_risk_execution",
+      "title": "Shared allocator, gates and OMS recovery",
+      "status": "IMPLEMENTED_OFFLINE_VERIFIED",
+      "depends_on": [
+        "DQ02",
+        "DQ03",
+        "DQ04"
+      ],
+      "owned_paths": [
+        "src/dobar_quant/engine.py",
+        "tests/core/"
+      ],
+      "reviewer": "dq_quality",
+      "gate": "G1",
+      "acceptance": [
+        "Shared budgets and pending exposure enforced",
+        "10% target observes 5% order cap",
+        "Ambiguous send reconciles without duplicate",
+        "Exits reduce verified holdings; hard stop still blocks",
+        "Late/duplicate/partial fills and cancel races correct"
+      ],
+      "base_commit": "70de6192e281bb9d7134924f5c261e978c1bb756",
+      "branch": "codex/engine-core",
+      "absolute_worktree": "/workspace/scratch/240f7cd816da/Trader_engine",
+      "evidence": [
+        "docs/verification/IMPLEMENTATION.md",
+        "planning/handoffs/ENGINE.md"
+      ],
+      "notes": "Implemented and integrated on the available Linux host. Native M4 and hosted broker evidence remain separate gates."
+    },
+    {
+      "id": "DQ06",
+      "role": "dq_broker",
+      "title": "Simulator and guarded Alpaca paper contracts",
+      "status": "IMPLEMENTED_FAKE_TRANSPORT_VERIFIED",
+      "depends_on": [
+        "DQ02",
+        "DQ04"
+      ],
+      "owned_paths": [
+        "src/dobar_quant/brokers/",
+        "tests/broker_contracts/"
+      ],
+      "reviewer": "dq_quality",
+      "gate": "G2",
+      "acceptance": [
+        "Default simulator never uses network",
+        "SDK BarSet and order/event mapping fixtures",
+        "Exact paper endpoint plus redirect denial",
+        "All external broker writes unarmed and fake tested",
+        "No external paper calls performed",
+        "Arm expiry, auth failure, account/scope change and late-close reconciliation fixtures"
+      ],
+      "base_commit": "70de6192e281bb9d7134924f5c261e978c1bb756",
+      "branch": "codex/paper-mvp-m4",
+      "absolute_worktree": "/workspace/scratch/240f7cd816da/Trader_implementation",
+      "evidence": [
+        "docs/verification/IMPLEMENTATION.md"
+      ],
+      "notes": "Implemented and integrated on the available Linux host. Native M4 and hosted broker evidence remain separate gates."
+    },
+    {
+      "id": "DQ07",
+      "role": "dq_frontend",
+      "title": "Dashboard against frozen synthetic contracts",
+      "status": "IMPLEMENTED_BUILD_AND_BROWSER_CI_VERIFIED",
+      "depends_on": [
+        "DQ01"
+      ],
+      "owned_paths": [
+        "apps/web/src/",
+        "apps/web/tsconfig.json",
+        "apps/web/vite.config.ts"
+      ],
+      "reviewer": "dq_quality",
+      "gate": "G1",
+      "acceptance": [
+        "Mode and provenance visible",
+        "Cash/pending orders/health timeline",
+        "Distinct controls and truthful command states",
+        "Local assets and responsive accessible layout"
+      ],
+      "base_commit": "70de6192e281bb9d7134924f5c261e978c1bb756",
+      "branch": "codex/local-app",
+      "absolute_worktree": "/workspace/scratch/240f7cd816da/Trader_app",
+      "evidence": [
+        "docs/verification/IMPLEMENTATION.md",
+        "planning/handoffs/APP.md",
+        "docs/verification/CI.md"
+      ],
+      "notes": "Implemented and integrated on the available Linux host. Native M4 and hosted broker evidence remain separate gates."
+    },
+    {
+      "id": "DQ08",
+      "role": "dq_backend",
+      "title": "Local API, command loop and service orchestration",
+      "status": "IMPLEMENTED_OFFLINE_VERIFIED",
+      "depends_on": [
+        "DQ03",
+        "DQ04",
+        "DQ05",
+        "DQ06"
+      ],
+      "owned_paths": [
+        "src/dobar_quant/api.py",
+        "src/dobar_quant/service.py",
+        "src/dobar_quant/cli.py",
+        "tests/api/"
+      ],
+      "reviewer": "dq_quality",
+      "gate": "G1",
+      "acceptance": [
+        "Localhost/Host/Origin/control-token defenses",
+        "Browser closure does not stop service engine",
+        "Stop/reduce-only/cancel/close semantics",
+        "Readiness startup and bounded worker isolation"
+      ],
+      "base_commit": "70de6192e281bb9d7134924f5c261e978c1bb756",
+      "branch": "codex/local-app",
+      "absolute_worktree": "/workspace/scratch/240f7cd816da/Trader_app",
+      "evidence": [
+        "docs/verification/IMPLEMENTATION.md",
+        "planning/handoffs/APP.md"
+      ],
+      "notes": "Implemented and integrated on the available Linux host. Native M4 and hosted broker evidence remain separate gates."
+    },
+    {
+      "id": "DQ09",
+      "role": "dq_quality",
+      "title": "Acceptance driver and fault integration",
+      "status": "IMPLEMENTED_OFFLINE_VERIFIED",
+      "depends_on": [
+        "DQ05",
+        "DQ06"
+      ],
+      "owned_paths": [
+        "tests/acceptance/production_driver.py",
+        "tests/core/",
+        "tests/acceptance/test_acceptance.py"
+      ],
+      "reviewer": "dq_architect",
+      "gate": "G1",
+      "acceptance": [
+        "Supplied suite wraps production paths",
+        "No skips mask gates; real network blocked",
+        "Crash windows and state invariants verified",
+        "SDK adapter transport tests and unknown state handling"
+      ],
+      "base_commit": "70de6192e281bb9d7134924f5c261e978c1bb756",
+      "branch": "codex/engine-core",
+      "absolute_worktree": "/workspace/scratch/240f7cd816da/Trader_engine",
+      "evidence": [
+        "docs/verification/IMPLEMENTATION.md",
+        "planning/handoffs/ENGINE.md",
+        "docs/verification/CI.md"
+      ],
+      "notes": "Implemented and integrated on the available Linux host. Native M4 and hosted broker evidence remain separate gates."
+    },
+    {
+      "id": "DQ10",
+      "role": "dq_macops",
+      "title": "Native M4 setup and lifecycle evidence",
+      "status": "ARM64_CI_PASSED_PHYSICAL_M4_NOT_RUN",
+      "depends_on": [
+        "DQ01",
+        "DQ08"
+      ],
+      "owned_paths": [
+        "scripts/dev/",
+        "docs/mac/LOCAL_APP.md",
+        "docs/verification/PREFLIGHT.md"
+      ],
+      "reviewer": "dq_quality",
+      "gate": "G1",
+      "acceptance": [
+        "Native arm64 runtime/wheel evidence",
+        "Restart/wake disarm and readiness",
+        "Duplicate process lock",
+        "Consistent backup and restore",
+        "No persistent installation side effects"
+      ],
+      "base_commit": "70de6192e281bb9d7134924f5c261e978c1bb756",
+      "branch": "codex/local-app",
+      "absolute_worktree": "/workspace/scratch/240f7cd816da/Trader_app",
+      "evidence": [
+        "docs/verification/IMPLEMENTATION.md",
+        "planning/handoffs/APP.md",
+        "docs/verification/CI.md"
+      ],
+      "notes": "Implemented and integrated on the available Linux host. Native M4 and hosted broker evidence remain separate gates."
+    },
+    {
+      "id": "DQ11",
+      "role": "dq_data_quant",
+      "title": "Reproducible replay and experiment provenance",
+      "status": "IMPLEMENTED_OFFLINE_VERIFIED",
+      "depends_on": [
+        "DQ03",
+        "DQ05"
+      ],
+      "owned_paths": [
+        "src/dobar_quant/research/replay.py",
+        "src/dobar_quant/research/experiments.py",
+        "src/dobar_quant/research/snapshots.py",
+        "tests/research/"
+      ],
+      "reviewer": "dq_quality",
+      "gate": "G1",
+      "acceptance": [
+        "Immutable snapshots and parameter/data hashes",
+        "Replay uses shared engine",
+        "Chronological horizon-aware evaluation",
+        "Declared costs and dataset provenance; no model service required"
+      ],
+      "base_commit": "70de6192e281bb9d7134924f5c261e978c1bb756",
+      "branch": "codex/data-research",
+      "absolute_worktree": "/workspace/scratch/240f7cd816da/Trader_data",
+      "evidence": [
+        "docs/verification/IMPLEMENTATION.md",
+        "planning/handoffs/DATA.md"
+      ],
+      "notes": "Implemented and integrated on the available Linux host. Native M4 and hosted broker evidence remain separate gates."
+    },
+    {
+      "id": "DQ12",
+      "role": "dq_frontend",
+      "title": "Integrate dashboard with actual service",
+      "status": "IMPLEMENTED_BROWSER_CI_VERIFIED_PHYSICAL_M4_NOT_RUN",
+      "depends_on": [
+        "DQ07",
+        "DQ08"
+      ],
+      "owned_paths": [
+        "apps/web/tests/",
+        "apps/web/playwright.config.ts",
+        "tests/api/"
+      ],
+      "reviewer": "dq_quality",
+      "gate": "G1",
+      "acceptance": [
+        "Actual local API controls tested",
+        "Stale/offline UI honest",
+        "Duplicate commands harmless",
+        "M4 browser and keyboard verification"
+      ],
+      "base_commit": "70de6192e281bb9d7134924f5c261e978c1bb756",
+      "branch": "codex/local-app",
+      "absolute_worktree": "/workspace/scratch/240f7cd816da/Trader_app",
+      "evidence": [
+        "docs/verification/IMPLEMENTATION.md",
+        "planning/handoffs/APP.md",
+        "docs/verification/CI.md"
+      ],
+      "notes": "Both real-service browser cases passed on hosted Chromium. Local browser download remains blocked; physical M4 keyboard/browser/lifecycle verification is unrun."
+    },
+    {
+      "id": "DQ13",
+      "role": "dq_architect",
+      "title": "Independent security and architecture review",
+      "status": "SCOPED_INDEPENDENT_REVIEW_COMPLETE",
+      "depends_on": [
+        "DQ09",
+        "DQ10",
+        "DQ12"
+      ],
+      "owned_paths": [
+        "docs/verification/ARCHITECTURE_REVIEW.md"
+      ],
+      "reviewer": "dq_quality",
+      "gate": "G1",
+      "acceptance": [
+        "No legacy bypass, credential leakage or live route",
+        "Single authority and event/ledger invariants",
+        "Evidence gaps declared; no target claims from Linux"
+      ],
+      "base_commit": "70de6192e281bb9d7134924f5c261e978c1bb756",
+      "branch": "codex/paper-mvp-m4",
+      "absolute_worktree": "/workspace/scratch/240f7cd816da/Trader_implementation",
+      "evidence": [
+        "docs/verification/IMPLEMENTATION.md"
+      ],
+      "notes": "Implemented and integrated on the available Linux host. Native M4 and hosted broker evidence remain separate gates."
+    },
+    {
+      "id": "DQ14",
+      "role": "dq_quality",
+      "title": "Offline release acceptance",
+      "status": "OFFLINE_ACCEPTED_PHYSICAL_M4_PENDING",
+      "depends_on": [
+        "DQ09",
+        "DQ10",
+        "DQ11",
+        "DQ12",
+        "DQ13"
+      ],
+      "owned_paths": [
+        "docs/verification/IMPLEMENTATION.md",
+        "docs/verification/validation.json"
+      ],
+      "reviewer": "coordinator",
+      "gate": "G1",
+      "acceptance": [
+        "No-key clean local launch",
+        "Two-strategy replay/controls/restart evidence",
+        "Independent critical reviews resolved",
+        "Unverified external paper remains disabled"
+      ],
+      "base_commit": "70de6192e281bb9d7134924f5c261e978c1bb756",
+      "branch": "codex/paper-mvp-m4",
+      "absolute_worktree": "/workspace/scratch/240f7cd816da/Trader_implementation",
+      "evidence": [
+        "docs/verification/IMPLEMENTATION.md",
+        "docs/verification/CI.md"
+      ],
+      "notes": "Implemented and integrated on the available Linux host. Native M4 and hosted broker evidence remain separate gates."
+    },
+    {
+      "id": "DQ15",
+      "role": "dq_broker",
+      "title": "Optional later paper preflight and bounded exercise",
+      "status": "NOT_RUN_NOT_AUTHORIZED",
+      "depends_on": [
+        "DQ14"
+      ],
+      "owned_paths": [
+        "docs/verification/IMPLEMENTATION.md"
+      ],
+      "reviewer": "dq_quality",
+      "gate": "G3_G4_LATER_AUTHORIZATION_REQUIRED",
+      "acceptance": [
+        "Requires separate explicit user request before any broker I/O",
+        "Read-only preflight is nontransactional",
+        "Orders require concrete separate session scope",
+        "Reconcile observed outcome and residual exposure"
+      ],
+      "base_commit": "70de6192e281bb9d7134924f5c261e978c1bb756",
+      "branch": "codex/paper-mvp-m4",
+      "absolute_worktree": "/workspace/scratch/240f7cd816da/Trader_implementation",
+      "evidence": [
+        "docs/verification/IMPLEMENTATION.md"
+      ],
+      "notes": "No account access, read-only broker preflight or order exercise was authorized or performed. This remains a later explicit task."
+    },
+    {
+      "id": "DQ16",
+      "role": "dq_data_quant",
+      "title": "Optional bounded research jobs",
+      "status": "IMPLEMENTED_OFFLINE_VERIFIED",
+      "depends_on": [
+        "DQ14"
+      ],
+      "owned_paths": [
+        "src/dobar_quant/research/jobs.py",
+        "src/dobar_quant/research/worker.py",
+        "tests/research/test_bounded_jobs.py",
+        "src/dobar_quant/service.py"
+      ],
+      "reviewer": "dq_quality",
+      "gate": "OPTIONAL_AFTER_OFFLINE_RELEASE",
+      "acceptance": [
+        "Typed evidence and proposals with deadlines and budgets",
+        "No broker tools, secrets or account writes",
+        "Models disabled by default; outage cannot block execution"
+      ],
+      "base_commit": "70de6192e281bb9d7134924f5c261e978c1bb756",
+      "branch": "codex/data-research",
+      "absolute_worktree": "/workspace/scratch/240f7cd816da/Trader_data",
+      "evidence": [
+        "docs/verification/IMPLEMENTATION.md",
+        "planning/handoffs/DATA.md"
+      ],
+      "notes": "Implemented and integrated on the available Linux host. Native M4 and hosted broker evidence remain separate gates."
+    }
+  ],
+  "implementation_baseline": "70de6192e281bb9d7134924f5c261e978c1bb756",
+  "integration_branch": "codex/paper-mvp-m4",
+  "authorization": "Implement code changes; no brokerage access, trades, deployment or persistent Mac installation.",
+  "scheduling_note": "User-authorized implementation proceeded on available Linux while physical-M4 validation remained open. Optional fixed local jobs were safe independent work; external models remain disabled."
+}

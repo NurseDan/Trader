@@ -49,3 +49,21 @@ ENV/
 # OS
 .DS_Store
 Thumbs.db
+
+# Local runtime and build state
+.venv/
+node_modules/
+.pytest_cache/
+.ruff_cache/
+*.sqlite3
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.lockfile
+.dobar-quant/
+playwright-report/
+test-results/
+*.tsbuildinfo

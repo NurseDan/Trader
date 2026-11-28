@@ -1,0 +1,46 @@
+# INACTIVE TEMPLATE. A later explicit user request is needed for real paper I/O.
+# This is a proposed application schema, not accepted by current Trader.
+schema_version = "1.0"
+risk_profile = "mvp_risk_profile.toml"
+require_complete_risk_profile = true
+
+[application]
+execution_mode = "BROKER_PAPER"
+data_mode = "LIVE"
+bind_host = "127.0.0.1"
+external_network_enabled = false
+
+[broker]
+provider = "ALPACA"
+paper = true
+rest_origin = "https://paper-api.alpaca.markets"
+trade_stream_url = "wss://paper-api.alpaca.markets/stream"
+account_reference = "UNBOUND"
+read_only_preflight_required = true
+session_arm_required = true
+persist_arm_state = false
+# No key values, live endpoint, url_override or automatic arm setting.
+# Exact fixed origins are assertions, not user-selectable routing overrides.
+
+[scope]
+asset_classes = ["US_EQUITY"]
+instrument_allowlist = []
+require_nonempty_allowlist_before_arm = true
+long_only = true
+whole_shares_only = true
+order_class = "SIMPLE"
+order_types = ["LIMIT"]
+time_in_force = ["DAY"]
+extended_hours = false
+allow_margin_use = false
+allow_replace = false
+use_unsettled_sale_proceeds = false
+dispatch_cutoff_seconds_before_close = 60
+
+[data]
+stock_feed = "IEX"
+rest_origin = "https://data.alpaca.markets"
+stream_url = "wss://stream.data.alpaca.markets/v2/iex"
+
+# Load and validate the mandatory shared risk profile; never inherit simulation
+# initial cash or execution mode. Bind observed paper state without resetting it.

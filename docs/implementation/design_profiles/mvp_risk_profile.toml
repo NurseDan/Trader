@@ -1,0 +1,37 @@
+# Shared validated limits. No execution mode, credentials or initial cash.
+schema_version = "1.0"
+profile_id = "dobar-equity-paper-v1"
+
+[portfolio]
+currency = "USD"
+whole_shares_only = true
+long_only = true
+max_universe_size = 10
+max_positions = 5
+max_open_orders = 5
+max_position_weight = "0.10"
+max_gross_exposure_weight = "0.50"
+max_order_weight = "0.05"
+max_new_order_intents_per_session = 20
+allow_shorting = false
+allow_margin_use = false
+use_unsettled_sale_proceeds = false
+
+[risk]
+daily_loss_trigger_fraction = "0.01"
+drawdown_trigger_fraction = "0.05"
+max_spread_bps = "30"
+persistent_latches = true
+loss_day_boundary = "EXCHANGE_SESSION"
+daily_loss_method = "SESSION_EQUITY_CHANGE_LESS_NET_EXTERNAL_FLOWS"
+performance_method = "UNITIZED_NAV"
+hard_stop_action = "BLOCK_ALL_NEW_ORDER_DISPATCH"
+unknown_order_blocks_new_risk = true
+
+[data]
+bar_interval_minutes = 5
+warmup_bars = 100
+require_completed_bars = true
+interpolate_missing_for_trading = false
+quote_max_age_ms = 2000
+quote_max_receipt_delay_ms = 2000

@@ -1,0 +1,29 @@
+# Actual flat Engine configuration. No broker credentials or live-money mode.
+# CLI demo currently uses the same built-in defaults; the Python composition
+# API accepts load_config(Path("config/simulation.toml")).
+execution_mode = "SIMULATED"
+data_mode = "SYNTHETIC"
+initial_cash = "10000.00"
+bar_interval_seconds = 300
+warmup_bars = 100
+symbols = ["XONE", "XTWO"]
+active_strategy_ids = ["trend_breakout_v1", "filtered_mean_reversion_v1"]
+strategy_target_weight = "0.10"
+max_position_fraction = "0.10"
+max_gross_fraction = "0.50"
+max_order_fraction = "0.05"
+max_strategy_fraction = "0.25"
+max_positions = 5
+max_open_orders = 5
+max_intents_per_session = 20
+daily_loss_fraction = "0.01"
+drawdown_fraction = "0.05"
+slippage_bps = "5"
+fee_bps = "1"
+max_participation_fraction = "0.01"
+modeled_latency_ms = 500
+quote_ttl_seconds = 2
+quote_receipt_ttl_seconds = 2
+max_spread_bps = "30"
+allow_external_execution = false
+research_enabled = false
